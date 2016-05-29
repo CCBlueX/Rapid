@@ -1,0 +1,9 @@
+name: 'Rapid'
+version: 1.0
+authors: [CCBlueX]
+
+main: net.ccbluex.rapid.Rapid
+commands:
+  Rapid:
+    usage: '/rapid <command>'
+    aliases: [rp]
