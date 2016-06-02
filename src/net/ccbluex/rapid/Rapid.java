@@ -63,15 +63,15 @@ public class Rapid extends JavaPlugin {
 		super.onDisable();
 	}
 
-	public void onTick(){
-		for(String name : players){
+	public void onTick() {
+		for(String name : players) {
 			Player p = Bukkit.getPlayer(name);
 			p.setFoodLevel(20);
 		}
 	}
 
 	/* RapidAPI */
-	public RapidAPI getAPI(){
+	public RapidAPI getAPI() {
 		return api;
 	}
 }

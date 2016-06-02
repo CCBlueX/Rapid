@@ -14,7 +14,7 @@ import net.ccbluex.rapid.exeptions.NoSpawnExeption;
  */
 public class Rapid_cmd implements CommandExecutor {
 
-	String[] commands = new String[]{
+	private String[] commands = new String[]{
 			"/rapid join",
 			"/rapid leave",
 			"/rapid setspawn",
@@ -25,18 +25,19 @@ public class Rapid_cmd implements CommandExecutor {
 	public boolean onCommand(CommandSender sender, Command cmd, String label, String[] args) {
 		if(sender instanceof Player) {
 			Player p = (Player)sender;
-			if(args.length == 0) {
+			if(args.length == 0)
 				sendCommandMenu(p);
-			}else{
+			else{
 				if(args[0].equalsIgnoreCase("join")){
 					try{
 						if(!Rapid.instance.players.contains(p.getName())) {
 							Rapid.instance.getAPI().join(p);
 							p.sendMessage(Rapid.instance.getAPI().getMessage("join"));
-						}else p.sendMessage(Rapid.instance.getAPI().getMessage("alreadyinrapid"));
-					}catch (NoKitExeption e){
+						}else
+							p.sendMessage(Rapid.instance.getAPI().getMessage("alreadyinrapid"));
+					}catch(NoKitExeption e){
 						p.sendMessage(Rapid.instance.getAPI().getMessage("NoKit"));
-					}catch (NoSpawnExeption e){
+					}catch(NoSpawnExeption e){
 						p.sendMessage(Rapid.instance.getAPI().getMessage("NoSpawn"));
 					}catch (Exception e){
 						e.printStackTrace();
@@ -48,7 +49,8 @@ public class Rapid_cmd implements CommandExecutor {
 					if(Rapid.instance.players.contains(p.getName())) {
 						Rapid.instance.getAPI().leave(p);
 						p.sendMessage(Rapid.instance.getAPI().getMessage("leave"));
-					}else p.sendMessage(Rapid.instance.getAPI().getMessage("leavenotinrapid"));
+					}else
+						p.sendMessage(Rapid.instance.getAPI().getMessage("leavenotinrapid"));
 					return true;
 				}
 
@@ -56,7 +58,8 @@ public class Rapid_cmd implements CommandExecutor {
 					if(p.hasPermission("Rapid.admin")) {
 						Rapid.instance.arenaConfig.setKit(p.getInventory());
 						p.sendMessage(Rapid.instance.getAPI().getMessage("KitSet"));
-					}else p.sendMessage(Rapid.instance.getAPI().getMessage("NoPerm"));
+					}else
+						p.sendMessage(Rapid.instance.getAPI().getMessage("NoPerm"));
 					return true;
 				}
 
@@ -64,7 +67,8 @@ public class Rapid_cmd implements CommandExecutor {
 					if(p.hasPermission("Rapid.admin")) {
 						Rapid.instance.arenaConfig.setSpawn(p.getLocation());
 						p.sendMessage(Rapid.instance.getAPI().getMessage("SpawnSet"));
-					}else p.sendMessage(Rapid.instance.getAPI().getMessage("NoPerm"));
+					}else
+						p.sendMessage(Rapid.instance.getAPI().getMessage("NoPerm"));
 					return true;
 				}
 
@@ -74,20 +78,21 @@ public class Rapid_cmd implements CommandExecutor {
 						Rapid.instance.messageConfig.load();
 						Rapid.instance.arenaConfig.load();
 						p.sendMessage(Rapid.instance.getAPI().getMessage("reload"));
-					}else p.sendMessage(Rapid.instance.getAPI().getMessage("NoPerm"));
+					}else
+						p.sendMessage(Rapid.instance.getAPI().getMessage("NoPerm"));
 					return true;
 				}
 
 				sendCommandMenu(p);
 			}
-		}else sender.sendMessage(Rapid.instance.getAPI().getMessage("YouNotPlayer"));
+		}else
+			sender.sendMessage(Rapid.instance.getAPI().getMessage("YouNotPlayer"));
 		return true;
 	}
 
 	private void sendCommandMenu(Player p) {
-		p.sendMessage(Rapid.prefix + "—Š Commands —Š");
-		for(String cmd : commands){
+		p.sendMessage(Rapid.prefix + "— Commands —");
+		for(String cmd : commands)
 			p.sendMessage("§7> " + cmd);
-		}
 	}
 }

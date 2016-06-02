@@ -14,15 +14,15 @@ import net.ccbluex.rapid.Rapid;
  */
 public class RapidScoreboard {
 
-	public static void createScoreboard(Player p){
+	public static void createScoreboard(Player p) {
 		updateScoreboard(p);
 	}
 
-	public static void removeScoreboard(Player p){
+	public static void removeScoreboard(Player p) {
 		p.setScoreboard(Bukkit.getScoreboardManager().getNewScoreboard());
 	}
 
-	public static void updateScoreboard(Player p){
+	public static void updateScoreboard(Player p) {
 		Stats stats = Rapid.instance.userConfig.getStats(p);
 		int kills = stats.getKills();
 		int deaths = stats.getDeaths();

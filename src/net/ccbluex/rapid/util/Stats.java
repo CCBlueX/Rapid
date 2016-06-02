@@ -21,7 +21,7 @@ public class Stats {
 		return deaths;
 	}
 
-	public double getKD(){
+	public double getKD() {
 		return ((double)kills/(double)deaths);
 	}
 
@@ -33,11 +33,11 @@ public class Stats {
 		this.deaths = deaths;
 	}
 
-	public void addKill(){
+	public void addKill() {
 		setKills(getKills() + 1);
 	}
 
-	public void addDeath(){
+	public void addDeath() {
 		setDeaths(getDeaths() + 1);
 	}
 }

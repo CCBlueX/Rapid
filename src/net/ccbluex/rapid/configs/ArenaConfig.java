@@ -24,7 +24,7 @@ public class ArenaConfig {
 		save();
 	}
 
-	public void load(){
+	public void load() {
 		yml = YamlConfiguration.loadConfiguration(new File("plugins/Rapid/arena.yml"));
 	}
 
@@ -36,14 +36,14 @@ public class ArenaConfig {
 		}
 	}
 
-	public void defaults(){
+	public void defaults() {
 		yml.addDefault("Inv", "");
 		yml.addDefault("Armor", "");
 		yml.addDefault("Spawn", "");
 		yml.options().copyDefaults(true);
 	}
 
-	public void placeKit(PlayerInventory inventory){
+	public void placeKit(PlayerInventory inventory) {
 		ItemStack[] cc = inventory.getContents();
 		ItemStack[] ca = inventory.getArmorContents();
 		for(int i = 0; i < cc.length; i++){
@@ -57,7 +57,7 @@ public class ArenaConfig {
 		inventory.setArmorContents(ca);
 	}
 
-	public void setKit(PlayerInventory inv){
+	public void setKit(PlayerInventory inv) {
 		ItemStack[] c = inv.getContents();
 		ItemStack[] a = inv.getArmorContents();
 		for(int i = 0; i < c.length; i++){
@@ -69,7 +69,8 @@ public class ArenaConfig {
 			}
 			yml.set("Inv." + i, item);
 		}
-		for(int i = 0; i < a.length; i++){
+		
+		for(int i = 0; i < a.length; i++) {
 			ItemStack item = a[i];
 			yml.set("Armor." + i, null);
 			if(item != null & item.getType() != Material.AIR) {
@@ -82,7 +83,7 @@ public class ArenaConfig {
 		save();
 	}
 
-	public void setSpawn(Location loc){
+	public void setSpawn(Location loc) {
 		yml.set("Spawn", "");
 		yml.set("Spawn.x", loc.getX());
 		yml.set("Spawn.y", loc.getY());
@@ -93,7 +94,7 @@ public class ArenaConfig {
 		save();
 	}
 
-	public Location getSpawn(){
+	public Location getSpawn() {
 		double x = yml.getDouble("Spawn.x");
 		double y = yml.getDouble("Spawn.y");
 		double z = yml.getDouble("Spawn.z");

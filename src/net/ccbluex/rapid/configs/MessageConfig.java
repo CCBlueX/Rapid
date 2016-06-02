@@ -21,19 +21,19 @@ public class MessageConfig {
 		save();
 	}
 
-	public void load(){
+	public void load() {
 		yml = YamlConfiguration.loadConfiguration(new File("plugins/Rapid/messages.yml"));
 	}
 
 	public void save() {
-		try {
+		try{
 			yml.save(new File("plugins/Rapid/messages.yml"));
-		} catch (IOException e) {
+		}catch(IOException e) {
 			e.printStackTrace();
 		}
 	}
 
-	public void defaults(){
+	public void defaults() {
 		yml.addDefault("join", "&7Du bist {prefix} &7beigetreten!");
 		yml.addDefault("alreadyinrapid", "{prefix} Du bist schon in Rapid.");
 		yml.addDefault("leave", "&7Du hast {prefix} &7verlassen!");
@@ -52,7 +52,7 @@ public class MessageConfig {
 		yml.options().copyDefaults(true);
 	}
 
-	public String getMessage(String key){
+	public String getMessage(String key) {
 		return ChatColor.translateAlternateColorCodes('&', yml.getString(key).replace("{prefix}", Rapid.prefix));
 	}
 }

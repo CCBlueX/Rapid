@@ -18,11 +18,11 @@ public class Config {
 		save();
 	}
 
-	public YamlConfiguration getConfig(){
+	public YamlConfiguration getConfig() {
 		return yml;
 	}
 
-	public void load(){
+	public void load() {
 		yml = YamlConfiguration.loadConfiguration(new File("plugins/Rapid/config.yml"));
 	}
 
@@ -34,7 +34,7 @@ public class Config {
 		}
 	}
 
-	public void defaults(){
+	public void defaults() {
 		yml.addDefault("HitDelayInGame", 0);
 		yml.addDefault("HitDelayOutGame", 7);
 		yml.addDefault("RespawnCounter", "");

@@ -20,23 +20,23 @@ public class UserConfig {
 		save();
 	}
 
-	public YamlConfiguration getConfig(){
+	public YamlConfiguration getConfig() {
 		return yml;
 	}
 
-	public void load(){
+	public void load() {
 		yml = YamlConfiguration.loadConfiguration(new File("plugins/Rapid/users.yml"));
 	}
 
 	public void save() {
-		try {
+		try{
 			yml.save(new File("plugins/Rapid/users.yml"));
-		} catch (IOException e) {
+		}catch (IOException e) {
 			e.printStackTrace();
 		}
 	}
 
-	public Stats getStats(Player p){
+	public Stats getStats(Player p) {
 		return new Stats(yml.getInt(p.getUniqueId().toString() + ".kills"), yml.getInt(p.getUniqueId().toString() + ".deaths"));
 	}
 
@@ -46,7 +46,7 @@ public class UserConfig {
 		save();
 	}
 
-	public boolean hasStats(Player p){
+	public boolean hasStats(Player p) {
 		return yml.contains(p.getUniqueId().toString());
 	}
 }

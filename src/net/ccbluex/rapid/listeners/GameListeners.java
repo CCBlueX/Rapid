@@ -31,7 +31,7 @@ public class GameListeners implements Listener {
 	public void onPlayerDeath(PlayerDeathEvent e){
 		Player p = e.getEntity().getPlayer();
 		Player killer = e.getEntity().getKiller();
-		if(Rapid.instance.players.contains(p.getName())){
+		if(Rapid.instance.players.contains(p.getName())) {
 			e.setDeathMessage(null);
 			e.setDroppedExp(0);
 			e.setKeepInventory(true);
@@ -50,7 +50,7 @@ public class GameListeners implements Listener {
 				Rapid.instance.userConfig.setStats(killer, stats2);
 				RapidScoreboard.updateScoreboard(killer);
 			}
-
+			
 			/* DEATH MESSAGE */
 			for(String name : Rapid.instance.players) {
 				Player pp = Bukkit.getPlayer(name);
@@ -63,54 +63,49 @@ public class GameListeners implements Listener {
 	}
 
 	@EventHandler
-	public void onPlayerGMChange(PlayerGameModeChangeEvent e){
+	public void onPlayerGMChange(PlayerGameModeChangeEvent e) {
 		Player p = e.getPlayer();
-		if(Rapid.instance.players.contains(p.getName())){
+		if(Rapid.instance.players.contains(p.getName())) {
 			p.sendMessage(Rapid.instance.getAPI().getMessage("DontChangeGameMode"));
 			e.setCancelled(true);
 		}
 	}
 
 	@EventHandler
-	public void onPlayerPickupItem(PlayerPickupItemEvent e){
+	public void onPlayerPickupItem(PlayerPickupItemEvent e) {
 		Player p = e.getPlayer();
-		if(Rapid.instance.players.contains(p.getName())){
+		if(Rapid.instance.players.contains(p.getName()))
 			e.setCancelled(true);
-		}
 	}
 
 	@EventHandler
-	public void onPlayerDropItem(PlayerDropItemEvent e){
+	public void onPlayerDropItem(PlayerDropItemEvent e) {
 		Player p = e.getPlayer();
-		if(Rapid.instance.players.contains(p.getName())){
+		if(Rapid.instance.players.contains(p.getName()))
 			e.setCancelled(true);
-		}
 	}
 
 	@EventHandler
-	public void onInventoryClick(InventoryClickEvent e){
+	public void onInventoryClick(InventoryClickEvent e) {
 		HumanEntity humanEntity = e.getWhoClicked();
-		if(Rapid.instance.players.contains(humanEntity.getName())){
+		if(Rapid.instance.players.contains(humanEntity.getName()))
 			e.setCancelled(true);
-		}
 	}
 
 	@EventHandler
-	public void onPlayerInteract(PlayerInteractEvent e){
+	public void onPlayerInteract(PlayerInteractEvent e) {
 		Player p = e.getPlayer();
 		if(e.getAction() == Action.RIGHT_CLICK_BLOCK){
 			Block block = e.getClickedBlock();
 			if(block != null){
-				if(block.getState() instanceof Sign){
+				if(block.getState() instanceof Sign) {
 					Sign s = (Sign)block.getState();
-					if(s.getLine(0).equalsIgnoreCase("§7[§aRAPID§7]")){
-						if(s.getLine(2).equalsIgnoreCase("§e[JOIN]")){
+					if(s.getLine(0).equalsIgnoreCase("§7[§aRAPID§7]")) {
+						if(s.getLine(2).equalsIgnoreCase("§e[JOIN]"))
 							p.performCommand("rapid join");
-						}
 
-						if(s.getLine(2).equalsIgnoreCase("§e[LEAVE]")){
+						if(s.getLine(2).equalsIgnoreCase("§e[LEAVE]"))
 							p.performCommand("rapid leave");
-						}
 					}
 				}
 			}

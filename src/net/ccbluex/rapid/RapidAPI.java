@@ -24,15 +24,14 @@ public class RapidAPI {
 			}catch(NullPointerException e) {
 				throw new NoKitExeption();
 			}
-
+			
 			Rapid.instance.joinloc.put(p.getName(), p.getLocation());
 			p.teleport(spawn);
 			p.setHealth(20.0);
 			p.setGameMode(GameMode.ADVENTURE);
 			p.setMaximumNoDamageTicks(Rapid.instance.config.getConfig().getInt("HitDelayInGame"));
-			if(!Rapid.instance.userConfig.hasStats(p)){
+			if(!Rapid.instance.userConfig.hasStats(p))
 				Rapid.instance.userConfig.setStats(p, new Stats(0, 0));
-			}
 			Rapid.instance.players.add(p.getName());
 			RapidScoreboard.createScoreboard(p);
 		}catch(Exception e) {
@@ -40,7 +39,7 @@ public class RapidAPI {
 		}
 	}
 
-	public void leave(Player p){
+	public void leave(Player p) {
 		p.setHealth(20.0);
 		p.setMaximumNoDamageTicks(Rapid.instance.config.getConfig().getInt("HitDelayOutGame"));
 		p.teleport(Rapid.instance.joinloc.get(p.getName()));
@@ -50,7 +49,7 @@ public class RapidAPI {
 		RapidScoreboard.removeScoreboard(p);
 	}
 
-	public String getMessage(String key){
+	public String getMessage(String key) {
 		return Rapid.instance.messageConfig.getMessage(key);
 	}
 }
