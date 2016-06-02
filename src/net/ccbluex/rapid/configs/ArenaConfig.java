@@ -46,13 +46,11 @@ public class ArenaConfig {
 	public void placeKit(PlayerInventory inventory) {
 		ItemStack[] cc = inventory.getContents();
 		ItemStack[] ca = inventory.getArmorContents();
-		for(int i = 0; i < cc.length; i++){
+		for(int i = 0; i < cc.length; i++)
 			cc[i] = yml.getItemStack("Inv." + i);
-		}
-
-		for(int i = 0; i < ca.length; i++){
+		
+		for(int i = 0; i < ca.length; i++)
 			ca[i] = yml.getItemStack("Armor." + i);
-		}
 		inventory.setContents(cc);
 		inventory.setArmorContents(ca);
 	}

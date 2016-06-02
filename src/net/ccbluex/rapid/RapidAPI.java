@@ -19,14 +19,17 @@ public class RapidAPI {
 			Location spawn = Rapid.instance.arenaConfig.getSpawn();
 			if(spawn == null)
 				throw new NoSpawnExeption();
-			try{
-				Rapid.instance.arenaConfig.placeKit(p.getInventory());
-			}catch(NullPointerException e) {
-				throw new NoKitExeption();
-			}
 			
 			Rapid.instance.joinloc.put(p.getName(), p.getLocation());
 			p.teleport(spawn);
+			
+			try{
+				Rapid.instance.arenaConfig.placeKit(p.getInventory());
+			}catch(NullPointerException e) {
+				p.teleport(Rapid.instance.joinloc.get(p.getName()));
+				throw new NoKitExeption();
+			}
+			
 			p.setHealth(20.0);
 			p.setGameMode(GameMode.ADVENTURE);
 			p.setMaximumNoDamageTicks(Rapid.instance.config.getConfig().getInt("HitDelayInGame"));
