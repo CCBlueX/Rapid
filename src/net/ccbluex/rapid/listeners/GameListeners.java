@@ -52,13 +52,12 @@ public class GameListeners implements Listener {
 			}
 
 			/* DEATH MESSAGE */
-			for(String name : Rapid.instance.players){
+			for(String name : Rapid.instance.players) {
 				Player pp = Bukkit.getPlayer(name);
-				if(killer != null){
+				if(killer != null)
 					pp.sendMessage(Rapid.instance.getAPI().getMessage("DeathFormatKillByOtherPlayer").replace("{Killer}", killer.getDisplayName()).replace("{DeathPlayer}", p.getDisplayName()));
-				}else{
+				else
 					pp.sendMessage(Rapid.instance.getAPI().getMessage("DeathFormatKillByOther").replace("{DeathPlayer}", p.getDisplayName()));
-				}
 			}
 		}
 	}
@@ -104,12 +103,12 @@ public class GameListeners implements Listener {
 			if(block != null){
 				if(block.getState() instanceof Sign){
 					Sign s = (Sign)block.getState();
-					if(s.getLine(0).equalsIgnoreCase("Â§7[Â§aRAPIDÂ§7]")){
-						if(s.getLine(2).equalsIgnoreCase("Â§e[JOIN]")){
+					if(s.getLine(0).equalsIgnoreCase("§7[§aRAPID§7]")){
+						if(s.getLine(2).equalsIgnoreCase("§e[JOIN]")){
 							p.performCommand("rapid join");
 						}
 
-						if(s.getLine(2).equalsIgnoreCase("Â§e[LEAVE]")){
+						if(s.getLine(2).equalsIgnoreCase("§e[LEAVE]")){
 							p.performCommand("rapid leave");
 						}
 					}
@@ -121,17 +120,17 @@ public class GameListeners implements Listener {
 	@EventHandler
 	public void onSignChange(SignChangeEvent e){
 		if(e.getLine(0).equalsIgnoreCase("[Rapid]")){
-			e.setLine(0, "Â§7[Â§aRAPIDÂ§7]");
+			e.setLine(0, "§7[§aRAPID§7]");
 
 			if(e.getLine(1).equalsIgnoreCase("join")){
 				e.setLine(1, "");
-				e.setLine(2, "Â§e[JOIN]");
+				e.setLine(2, "§e[JOIN]");
 				return;
 			}
 
 			if(e.getLine(1).equalsIgnoreCase("leave")){
 				e.setLine(1, "");
-				e.setLine(2, "Â§e[LEAVE]");
+				e.setLine(2, "§e[LEAVE]");
 				return;
 			}
 

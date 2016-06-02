@@ -23,7 +23,7 @@ public class Rapid extends JavaPlugin {
 	public static Rapid instance;
 	public RapidAPI api;
 	/* PREFIX */
-	public static String prefix = "Â§7[Â§cRAÂ§4PIDÂ§7]Â§e";
+	public static String prefix = "§7[§cRA§4PID§7]§e";
 	/* GAME */
 	public ArrayList<String> players = new ArrayList<>();
 	/* CONFIGS */

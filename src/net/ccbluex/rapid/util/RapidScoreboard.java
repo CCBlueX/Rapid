@@ -32,11 +32,11 @@ public class RapidScoreboard {
 		Objective obj = s.registerNewObjective("RAPID", "RAPID");
 		obj.setDisplayName(Rapid.prefix);
 		obj.setDisplaySlot(DisplaySlot.SIDEBAR);
-		Score Kills = obj.getScore("ยง7Kills: " + kills);
+		Score Kills = obj.getScore("ง7Kills: " + kills);
 		Kills.setScore(2);
-		Score Deaths = obj.getScore("ยง7Deaths: " + deaths);
+		Score Deaths = obj.getScore("ง7Deaths: " + deaths);
 		Deaths.setScore(1);
-		Score KD = obj.getScore("ยง7K/D: " + kd);
+		Score KD = obj.getScore("ง7K/D: " + kd);
 		KD.setScore(0);
 		p.setScoreboard(s);
 	}

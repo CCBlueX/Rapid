@@ -85,7 +85,7 @@ public class Rapid_cmd implements CommandExecutor {
 	}
 
 	private void sendCommandMenu(Player p) {
-		p.sendMessage(Rapid.prefix + "â—Š Commands â—Š");
+		p.sendMessage(Rapid.prefix + "—Š Commands —Š");
 		for(String cmd : commands){
 			p.sendMessage("§7> " + cmd);
 		}
