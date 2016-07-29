@@ -5,7 +5,7 @@ import org.bukkit.Location;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.java.JavaPlugin;
 
-import net.ccbluex.rapid.commands.Rapid_cmd;
+import net.ccbluex.rapid.commands.RapidCommand;
 import net.ccbluex.rapid.configs.ArenaConfig;
 import net.ccbluex.rapid.configs.Config;
 import net.ccbluex.rapid.configs.MessageConfig;
@@ -40,7 +40,7 @@ public class Rapid extends JavaPlugin {
 		/* RapidAPI */
 		api = new RapidAPI();
 		/* Commands */
-		getCommand("rapid").setExecutor(new Rapid_cmd());
+		getCommand("rapid").setExecutor(new RapidCommand());
 		/* Listeners */
 		Bukkit.getPluginManager().registerEvents(new GameListeners(), this);
 		/* Configs */

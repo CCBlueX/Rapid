@@ -12,7 +12,7 @@ import net.ccbluex.rapid.exeptions.NoSpawnExeption;
 /**
  * Created by Izuna on 08.04.2016.
  */
-public class Rapid_cmd implements CommandExecutor {
+public class RapidCommand implements CommandExecutor {
 	
 	private String[] commands = new String[]{
 			"/rapid join",
